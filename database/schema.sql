@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS hptc_portal CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE hptc_portal;
+CREATE TABLE IF NOT EXISTS registrations(
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, full_name VARCHAR(120) NOT NULL,
+ email VARCHAR(190) NOT NULL, phone VARCHAR(30) NOT NULL, program VARCHAR(120) NOT NULL,
+ education_level VARCHAR(100) NOT NULL, message TEXT NULL,
+ status ENUM('new','reviewing','accepted','rejected') NOT NULL DEFAULT 'new',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ INDEX idx_reg_created(created_at), INDEX idx_reg_email(email)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS inquiries(
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, full_name VARCHAR(120) NOT NULL,
+ email VARCHAR(190) NOT NULL, topic VARCHAR(80) NOT NULL, message TEXT NOT NULL,
+ status ENUM('new','in_progress','closed') NOT NULL DEFAULT 'new',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, INDEX idx_inq_created(created_at)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS admins(
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, username VARCHAR(60) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;

@@ -1,0 +1,743 @@
+/*
+PSEUDOCODE OVERVIEW
+1. Define reusable colors, spacing, shadows and corner sizes.
+2. Apply predictable box sizing to every element.
+3. Set readable typography and responsive image behavior.
+4. Build shared navigation, hero, cards, buttons, footer and form styles.
+5. Add interactive hover/focus effects and subtle animation.
+6. At tablet/mobile widths, reduce spacing and resize decorative elements.
+7. If the visitor prefers reduced motion, disable most animation and transitions.
+
+The following CSS comments explain the purpose and intended behavior of each section.
+*/
+/* HPTC responsive website — global design system */
+/* PSEUDOCODE: Store the site-wide design tokens once.
+   WHEN a component needs a brand color, spacing value, shadow or radius,
+   USE the matching variable instead of repeating a literal value. */
+:root {
+    --navy: #102a43;
+    --navy-2: #173f5f;
+    --teal: #16a6a1;
+    --lime: #d7f36b;
+    --ink: #203344;
+    --muted: #607487;
+    --paper: #fff;
+    --soft: #f2f6f8;
+    --line: #dce5ea;
+    --shadow: 0 18px 50px rgba(16, 42, 67, .12);
+    --radius: 18px
+}
+
+/* PSEUDOCODE: FOR every HTML element, include padding and border
+   inside its declared width and height. This makes layout sizing predictable. */
+* {
+    box-sizing: border-box
+}
+
+/* PSEUDOCODE: Enable smooth in-page scrolling and leave room
+   below the sticky navigation when jumping to an anchor. */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem
+}
+
+/* PSEUDOCODE: Set the page's default margin, text color, font stack
+   and comfortable line spacing for all content unless a component overrides it. */
+body {
+    margin: 0;
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.65
+}
+
+/* PSEUDOCODE: Never let an image exceed its parent container;
+   preserve its original proportions when the browser scales it. */
+img {
+    max-width: 100%;
+    height: auto
+}
+
+/* PSEUDOCODE: Keep the accessibility skip link outside the visible screen
+   until a keyboard user focuses it; place it above other content. */
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 1rem;
+    background: #fff;
+    padding: .7rem 1rem;
+    z-index: 2000
+}
+
+.skip-link:focus {
+    left: 1rem
+}
+
+/* PSEUDOCODE: Style the narrow information strip above the main navigation
+   with a dark background, muted text and compact spacing. */
+.topbar {
+    background: #0a1d2d;
+    color: #c8d7e1;
+    font-size: .78rem;
+    padding: .42rem 0;
+    letter-spacing: .04em
+}
+
+/* PSEUDOCODE: Give the main navigation the primary brand background
+   and a subtle shadow so it is visually distinct from page content. */
+.site-nav {
+    background: var(--navy);
+    box-shadow: 0 8px 24px #071b2b24
+}
+
+.navbar-brand {
+    letter-spacing: .04em
+}
+
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-right: .4rem;
+    background: var(--lime);
+    color: var(--navy);
+    border-radius: 10px
+}
+
+.navbar .nav-link {
+    color: #d9e5ed !important;
+    padding: .7rem .85rem !important;
+    font-size: .92rem
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--lime) !important
+}
+
+/* PSEUDOCODE: Create a tall, high-contrast welcome area.
+   Use layered gradients for depth, center its contents vertically,
+   and clip decorative shapes that extend beyond the hero boundary. */
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: radial-gradient(ellipse at 80% 20%, #1b777e 0, transparent 36%), linear-gradient(115deg, #0b2235 0%, #123b56 62%, #126d70 100%)
+}
+
+/* PSEUDOCODE: Draw a large decorative oval behind the hero content
+   using a pseudo-element; rotate it and add faint outline rings. */
+.hero:after {
+    content: "";
+    position: absolute;
+    inset: auto -5% -210px 38%;
+    height: 380px;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+    transform: rotate(-17deg);
+    box-shadow: 0 0 0 35px #ffffff08, 0 0 0 70px #ffffff06
+}
+
+/* PSEUDOCODE: Keep hero text above decorative artwork and
+   provide generous vertical spacing around the content. */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 5rem;
+    padding-bottom: 5rem
+}
+
+.eyebrow {
+    display: block;
+    color: var(--teal);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    margin-bottom: 1rem
+}
+
+.hero .eyebrow {
+    color: var(--lime)
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -.035em
+}
+
+h1 {
+    font-size: clamp(2.8rem, 7vw, 5.7rem);
+    max-width: 850px;
+    margin-bottom: 1.5rem
+}
+
+h1 em,
+h2 em {
+    font-style: normal;
+    color: var(--teal)
+}
+
+.hero h1 em {
+    color: var(--lime)
+}
+
+.hero .lead {
+    max-width: 590px;
+    color: #d7e5eb;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    margin-bottom: 2rem
+}
+
+/* PSEUDOCODE: Make buttons pill-shaped and bold;
+   animate movement, shadow and background changes smoothly. */
+.btn {
+    border-radius: 999px;
+    font-weight: 700;
+    padding: .78rem 1.35rem;
+    transition: transform .25s, box-shadow .25s, background .25s
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #061a2b30
+}
+
+.btn-accent {
+    background: var(--lime);
+    color: var(--navy);
+    border: 1px solid var(--lime)
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    background: #c5e64c;
+    color: var(--navy);
+    border-color: #c5e64c
+}
+
+/* PSEUDOCODE: Position a decorative circle on the hero background
+   and repeatedly move it gently up and down using the float animation. */
+.hero-orbit {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border: 1px solid #ffffff35;
+    border-radius: 50%;
+    right: 8%;
+    top: 15%;
+    box-shadow: 0 0 0 42px #ffffff08, 0 0 0 84px #ffffff05;
+    animation: float 8s ease-in-out infinite
+}
+
+.hero-orbit:before,
+.hero-orbit:after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: var(--lime)
+}
+
+.hero-orbit:before {
+    width: 17px;
+    height: 17px;
+    top: 20%;
+    left: 12%
+}
+
+.hero-orbit:after {
+    width: 9px;
+    height: 9px;
+    right: 8%;
+    bottom: 25%;
+    background: #fff
+}
+
+/* PSEUDOCODE: Place a white summary strip after the hero,
+   keep it above nearby layers, and separate it with a light border. */
+.stats-strip {
+    background: #fff;
+    position: relative;
+    z-index: 2;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.stats-strip strong,
+.stats-strip span {
+    display: block
+}
+
+.stats-strip strong {
+    font-size: 1.05rem;
+    color: var(--navy)
+}
+
+.stats-strip span {
+    font-size: .78rem;
+    color: var(--muted)
+}
+
+/* PSEUDOCODE: Apply consistent vertical spacing to major page sections. */
+.section-pad {
+    padding: 5.5rem 0
+}
+
+.soft-bg {
+    background: var(--soft)
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 2.6rem;
+    text-align: center
+}
+
+.section-heading h2,
+.section-pad h2 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    margin-bottom: 1rem
+}
+
+.section-heading p {
+    color: var(--muted)
+}
+
+/* PSEUDOCODE: Round the carousel container and hide slide content
+   that extends beyond its rounded edges. */
+.feature-carousel {
+    border-radius: var(--radius);
+    overflow: hidden
+}
+
+/* PSEUDOCODE: Arrange carousel text vertically and center it;
+   provide a minimum slide height, padding and gradient background. */
+.carousel-panel {
+    min-height: 330px;
+    padding: 4rem 8rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(110deg, #0e2e45, #176e75)
+}
+
+.carousel-panel span {
+    font-size: .75rem;
+    letter-spacing: .15em;
+    color: var(--lime);
+    font-weight: 800
+}
+
+.carousel-panel h3 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    max-width: 600px;
+    margin: 1rem 0
+}
+
+.carousel-panel p {
+    max-width: 560px;
+    color: #e0edf0
+}
+
+.panel-two {
+    background: linear-gradient(110deg, #163b5a, #276c83)
+}
+
+.panel-three {
+    background: linear-gradient(110deg, #132c40, #43776b)
+}
+
+/* PSEUDOCODE: Build a white content card with a border and shadow.
+   Set relative positioning so decorative child elements can be positioned
+   against the card; animate the card when hovered. */
+.info-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: 0 8px 30px #102a4308;
+    transition: transform .25s, box-shadow .25s;
+    position: relative
+}
+
+.info-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow)
+}
+
+.info-card h3 {
+    font-size: 1.35rem;
+    margin: 1rem 0 .8rem
+}
+
+.info-card p {
+    color: var(--muted);
+    margin-bottom: 0
+}
+
+/* PSEUDOCODE: Center the icon label in a fixed square and
+   establish a positioning context for its decorative outline. */
+.card-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: #e2f6f2;
+    color: #087e7b;
+    font-weight: 850;
+    letter-spacing: .03em;
+    position: relative
+}
+
+.card-icon:after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1px solid #16a6a14d;
+    border-radius: 18px
+}
+
+.text-link {
+    color: #087e7b;
+    font-weight: 800;
+    text-decoration: none
+}
+
+.text-link:hover {
+    text-decoration: underline
+}
+
+/* PSEUDOCODE: Create a full-width call-to-action section
+   using a brand gradient, white text and generous padding. */
+.cta-band {
+    padding: 4rem 0;
+    background: linear-gradient(110deg, var(--navy), #176e75);
+    color: white
+}
+
+.cta-band h2 {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    margin: .3rem 0
+}
+
+.cta-band p {
+    color: #d3e2e8
+}
+
+.cta-band .eyebrow {
+    color: var(--lime)
+}
+
+/* PSEUDOCODE: Give the footer a dark background, muted text
+   and enough padding to visually close each page. */
+.site-footer {
+    background: #091d2d;
+    color: #c7d6df;
+    padding: 2.2rem 0;
+    font-size: .85rem
+}
+
+.site-footer strong {
+    color: #fff
+}
+
+.site-footer small {
+    align-self: end;
+    color: #91a7b5
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.2rem
+}
+
+.footer-links a {
+    color: #d7e5ed;
+    text-decoration: none
+}
+
+.footer-links a:hover {
+    color: var(--lime)
+}
+
+/* PSEUDOCODE: Pin a circular back-to-top link to the lower-right
+   viewport corner, keep it above page content, and style it as a floating control. */
+.back-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1000;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--navy);
+    font-size: 1.4rem;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform .2s
+}
+
+.back-top:hover {
+    transform: translateY(-4px)
+}
+
+/* PSEUDOCODE: Reuse the dark gradient header on inner pages,
+   with responsive spacing and readable white text. */
+.page-hero {
+    padding: 5rem 0 4.5rem;
+    background: linear-gradient(115deg, #0b2235, #145d69);
+    color: #fff
+}
+
+.page-hero h1 {
+    font-size: clamp(2.7rem, 6vw, 4.5rem);
+    margin-bottom: 1rem
+}
+
+.page-hero h1 em {
+    color: var(--lime)
+}
+
+.page-hero p {
+    color: #d7e5eb;
+    max-width: 650px;
+    font-size: 1.1rem
+}
+
+.narrow {
+    max-width: 980px
+}
+
+.notice {
+    padding: 1.2rem 1.4rem;
+    border-left: 4px solid var(--teal);
+    background: #eaf6f4;
+    border-radius: 0 12px 12px 0;
+    color: #31515b
+}
+
+/* PSEUDOCODE: Override Bootstrap table surface color and
+   use the shared border color for a consistent visual style. */
+.program-table {
+    --bs-table-bg: #fff;
+    border-color: var(--line)
+}
+
+.program-table thead th {
+    background: var(--navy);
+    color: #fff;
+    padding: 1rem
+}
+
+.program-table td {
+    padding: 1rem
+}
+
+/* PSEUDOCODE: Make the featured news item a gradient panel;
+   align its text to the bottom for an editorial feature layout. */
+.news-feature {
+    padding: 3rem;
+    border-radius: var(--radius);
+    background: linear-gradient(130deg, #102a43, #176e75);
+    color: #fff;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end
+}
+
+.news-feature .eyebrow {
+    color: var(--lime)
+}
+
+.news-feature h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    max-width: 600px
+}
+
+.news-feature p {
+    color: #e0edf0;
+    max-width: 600px
+}
+
+.news-list article {
+    padding: 0 0 1.3rem;
+    margin-bottom: 1.3rem;
+    border-bottom: 1px solid var(--line)
+}
+
+.news-list h3 {
+    font-size: 1.25rem;
+    margin: .3rem 0
+}
+
+.news-list p {
+    color: var(--muted);
+    margin: 0
+}
+
+.news-date {
+    font-size: .7rem;
+    font-weight: 850;
+    letter-spacing: .13em;
+    color: #078783
+}
+
+.contact-detail {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.contact-detail strong,
+.contact-detail span {
+    display: block
+}
+
+.contact-detail strong {
+    color: var(--navy)
+}
+
+.contact-detail span {
+    color: var(--muted)
+}
+
+/* PSEUDOCODE: Group form controls inside a padded, lightly tinted
+   panel with a border and rounded corners. */
+.contact-form {
+    padding: 2.2rem;
+    background: #f5f8fa;
+    border: 1px solid var(--line);
+    border-radius: var(--radius)
+}
+
+.contact-form h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem
+}
+
+.form-control,
+.form-select {
+    padding: .8rem 1rem;
+    border-color: #cbd8df;
+    border-radius: 10px
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 .2rem #16a6a126
+}
+
+.form-status {
+    color: #087e65;
+    font-weight: 700
+}
+
+.form-status.error {
+    color: #b42318
+}
+
+/* PSEUDOCODE: Start at the normal position; halfway through the cycle,
+   move upward and rotate slightly; return to the start and repeat. */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0)
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(5deg)
+    }
+}
+
+/* PSEUDOCODE — TABLET / SMALL SCREEN:
+   IF viewport width is 767.98px or less,
+   reduce hero height and decorative circle size,
+   tighten carousel and section spacing,
+   and let footer links use the full row width. */
+@media(max-width:767.98px) {
+    .hero {
+        min-height: 540px
+    }
+
+    .hero-orbit {
+        width: 230px;
+        height: 230px;
+        right: -90px;
+        top: 10%;
+        opacity: .6
+    }
+
+    .carousel-panel {
+        padding: 3rem 3.5rem;
+        min-height: 300px
+    }
+
+    .section-pad {
+        padding: 4rem 0
+    }
+
+    .news-feature {
+        padding: 2rem;
+        min-height: 300px
+    }
+
+    .footer-links {
+        width: 100%
+    }
+}
+
+/* PSEUDOCODE — MOBILE:
+   IF viewport width is 480px or less,
+   reduce hero and carousel padding, set a compact heading size,
+   and hide the secondary topbar message to avoid crowding. */
+@media(max-width:480px) {
+    .hero-content {
+        padding-top: 4rem;
+        padding-bottom: 4rem
+    }
+
+    .hero h1 {
+        font-size: 2.75rem
+    }
+
+    .carousel-panel {
+        padding: 2.5rem 2.8rem
+    }
+
+    .topbar .container {
+        gap: .2rem
+    }
+
+    .topbar span:last-child {
+        display: none
+    }
+}
+
+/* PSEUDOCODE — ACCESSIBILITY:
+   IF the visitor requests reduced motion,
+   minimize smooth scrolling, animations and transitions
+   so movement-sensitive users experience less motion. */
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+    }
+}
